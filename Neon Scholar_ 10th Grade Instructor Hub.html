@@ -1,0 +1,1086 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Scholar: 10th Grade Instructor Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+<style>
+:root{
+  --bg:#2d0031; --pink:#ff00ff; --cyan:#00ffff; --blue:#0066ff;
+  --panel:rgba(22,0,38,.82); --text:#ecdcff; --dim:#b79ad6;
+  --head:'Orbitron',system-ui,sans-serif; --mono:'Share Tech Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.4;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.2) 3px,rgba(0,0,0,0) 4px)}
+h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:.05em}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;box-shadow:0 0 14px var(--cyan)}
+
+/* ---------- background layers ---------- */
+.bg-layer{position:fixed;left:0;right:0;pointer-events:none}
+.bg-sky{inset:0;z-index:0;background:linear-gradient(to bottom,#12001a 0%,#2d0031 45%,#5a0a6a 62%,#2d0031 100%)}
+.stars{inset:0 0 40% 0;z-index:0}
+.stars i{position:absolute;background:#fff;border-radius:50%;opacity:.8;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+.sun{left:50%;bottom:34vh;width:min(48vw,400px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;z-index:0;opacity:.6;
+  background:linear-gradient(#ffe36e 0%,#ff7ac6 42%,#ff00ff 70%,#6a00ff 100%);box-shadow:0 0 70px rgba(255,0,255,.55);
+  -webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent 52%,transparent 58%,#000 58%,#000 66%,transparent 66%,transparent 74%,#000 74%,#000 82%,transparent 82%,transparent 91%,#000 91%);
+          mask-image:linear-gradient(to bottom,#000 52%,transparent 52%,transparent 58%,#000 58%,#000 66%,transparent 66%,transparent 74%,#000 74%,#000 82%,transparent 82%,transparent 91%,#000 91%)}
+.grid-floor{bottom:0;height:38vh;z-index:0;perspective:320px;overflow:hidden;background:linear-gradient(to bottom,#3b0746,#12001a);border-top:2px solid var(--pink);box-shadow:0 -6px 30px rgba(255,0,255,.55)}
+.grid-plane{position:absolute;top:0;left:-60%;width:220%;height:320%;transform-origin:top center;transform:rotateX(78deg);
+  background-image:linear-gradient(rgba(255,0,255,.8) 2px,transparent 2px),linear-gradient(90deg,rgba(0,255,255,.7) 2px,transparent 2px);
+  background-size:64px 64px;animation:gridMove 1.6s linear infinite;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%)}
+@keyframes gridMove{from{background-position:0 0,0 0}to{background-position:0 64px,0 0}}
+
+/* ---------- layout ---------- */
+.app{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:18px 16px 80px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:16px 18px;border:2px solid var(--pink);border-radius:14px;background:var(--panel);box-shadow:0 0 18px rgba(255,0,255,.55),inset 0 0 22px rgba(255,0,255,.14)}
+.brand h1{font-size:clamp(1.5rem,5vw,2.6rem);font-weight:900;color:var(--cyan);text-shadow:0 0 6px var(--cyan),0 0 18px var(--blue),3px 3px 0 var(--pink)}
+.brand p{margin:2px 0 0;color:var(--pink);font-family:var(--head);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;text-shadow:0 0 8px var(--pink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* arcade buttons */
+.btn{font-family:var(--head);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;cursor:pointer;
+  padding:.75rem 1.2rem;border-radius:999px;border:2px solid var(--pink);background:linear-gradient(#6a0a78,#33003a);
+  box-shadow:0 4px 0 #8a0090,0 0 12px rgba(255,0,255,.55);transition:transform .08s,box-shadow .15s,filter .15s}
+.btn:hover{filter:brightness(1.25);box-shadow:0 4px 0 #8a0090,0 0 24px var(--pink),0 0 40px rgba(255,0,255,.5)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8a0090,0 0 14px var(--pink)}
+.btn.big{font-size:.95rem;padding:.9rem 1.5rem;background:linear-gradient(#ff3df2,#a000b0);text-shadow:0 0 6px #000}
+.btn.cyan{border-color:var(--cyan);background:linear-gradient(#007f8a,#00323a);box-shadow:0 4px 0 #008a94,0 0 12px rgba(0,255,255,.55)}
+.btn.cyan:hover{box-shadow:0 4px 0 #008a94,0 0 24px var(--cyan),0 0 40px rgba(0,255,255,.5)}
+.btn.blue{border-color:var(--blue);background:linear-gradient(#1a7bff,#00225e);box-shadow:0 4px 0 #0040a8,0 0 12px rgba(0,102,255,.7)}
+.btn.blue:hover{box-shadow:0 4px 0 #0040a8,0 0 24px var(--blue),0 0 40px rgba(0,102,255,.6)}
+.btn.mini{font-size:.68rem;padding:.45rem .8rem;box-shadow:0 3px 0 #8a0090,0 0 8px rgba(255,0,255,.5)}
+.btn.mini.cyan{box-shadow:0 3px 0 #008a94,0 0 8px rgba(0,255,255,.5)}
+.btn.mini.on{background:linear-gradient(#ffe36e,#ff9a00);color:#2d0031;border-color:#ffe36e}
+
+/* nav */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{font-family:var(--head);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);cursor:pointer;
+  background:rgba(20,0,35,.8);border:1px solid var(--blue);border-radius:8px;padding:.6rem .9rem;box-shadow:0 0 8px rgba(0,102,255,.5);transition:all .15s}
+.tab:hover{border-color:var(--cyan);box-shadow:0 0 16px var(--cyan);color:#fff}
+.tab[aria-selected="true"]{background:linear-gradient(#ff00ff,#8a0090);border-color:var(--pink);color:#fff;box-shadow:0 0 18px var(--pink)}
+.tab .cnt{margin-left:6px;color:var(--cyan)}
+
+/* panels */
+.panel{background:var(--panel);border:1px solid var(--cyan);border-radius:12px;padding:16px;margin:0 0 18px;box-shadow:0 0 10px rgba(0,255,255,.45),inset 0 0 16px rgba(0,255,255,.1)}
+.panel.pink{border-color:var(--pink);box-shadow:0 0 10px rgba(255,0,255,.5),inset 0 0 16px rgba(255,0,255,.12)}
+.h-sec{font-size:1.05rem;color:var(--cyan);text-shadow:0 0 8px var(--cyan);margin:6px 0 12px;text-transform:uppercase}
+.dim{color:var(--dim)}
+
+.dropzone{border:2px dashed var(--cyan);border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;background:rgba(0,255,255,.05);transition:all .15s}
+.dropzone:hover,.dropzone.drag{background:rgba(255,0,255,.12);border-color:var(--pink);box-shadow:0 0 22px var(--pink)}
+.dropzone strong{font-family:var(--head);color:var(--pink);text-shadow:0 0 8px var(--pink)}
+.status{margin:10px 0 0;min-height:1.4em;color:var(--cyan)}
+
+.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.q-item{border:1px solid var(--blue);border-radius:10px;padding:8px;background:rgba(0,0,20,.5);box-shadow:0 0 8px rgba(0,102,255,.5)}
+.q-item img{width:100%;height:96px;object-fit:cover;border-radius:6px;display:block;border:1px solid var(--pink)}
+.q-name{font-size:.72rem;margin:6px 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-stat{font-size:.72rem;color:var(--cyan)}
+.q-stat.err{color:#ff6b9a}.q-stat.done{color:#7dff9a}
+.bar{height:6px;background:#1a0030;border-radius:4px;margin-top:5px;overflow:hidden}
+.bar>b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));box-shadow:0 0 8px var(--cyan);transition:width .2s}
+
+.results-panel{max-height:80vh;overflow-y:auto;padding:4px 8px 4px 2px;scrollbar-color:var(--pink) #1a0030}
+.empty{padding:22px;text-align:center;color:var(--dim)}
+
+/* solution card */
+.card{border:1px solid var(--pink);border-radius:12px;padding:14px;margin:0 0 16px;background:rgba(18,0,32,.9);box-shadow:0 0 12px rgba(255,0,255,.5),inset 0 0 18px rgba(255,0,255,.1)}
+.card.warn{border-color:#ffb300;box-shadow:0 0 12px rgba(255,179,0,.5)}
+.card-top{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.thumb{width:120px;flex:0 0 120px}
+.thumb img{width:100%;max-height:150px;object-fit:cover;border:1px solid var(--cyan);border-radius:8px;box-shadow:0 0 10px rgba(0,255,255,.5)}
+.thumb-ph{height:96px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:var(--cyan);border:1px dashed var(--cyan);border-radius:8px;text-shadow:0 0 10px var(--cyan)}
+.card-head{flex:1 1 260px;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font-size:.68rem;padding:2px 8px;border-radius:999px;border:1px solid var(--pink);color:var(--pink)}
+.tag.alt{border-color:var(--cyan);color:var(--cyan)}.tag.alt2{border-color:var(--blue);color:#7fb1ff}
+.card h3{font-size:1.02rem;color:#fff;margin-bottom:6px}
+.lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin:8px 0 3px;font-family:var(--head)}
+.ocr{margin:0;padding:8px;background:#0c0018;border:1px solid #3a1a55;border-radius:6px;font-size:.78rem;white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto;color:#cdbbe6}
+.conf{font-size:.75rem;color:#7dff9a}
+.answer{margin:12px 0 4px;padding:10px 12px;border-left:4px solid var(--pink);background:rgba(255,0,255,.1);font-weight:700;font-size:1.1rem;color:var(--pink);text-shadow:0 0 8px rgba(255,0,255,.8);word-break:break-word}
+.sec{font-size:.78rem;color:var(--pink);margin:12px 0 4px;text-transform:uppercase}
+.notes,.mist,.rubric{margin:4px 0;padding-left:20px}
+.notes li,.mist li{margin:3px 0}
+.sample{margin:4px 0;padding:8px 12px;border-left:3px solid var(--blue);background:rgba(0,102,255,.12);color:#cfe3ff}
+details.steps{margin:12px 0;border:1px solid var(--cyan);border-radius:8px;padding:6px 12px;background:rgba(0,255,255,.05)}
+details.steps summary{cursor:pointer;font-family:var(--head);font-size:.82rem;color:var(--cyan);text-transform:uppercase;padding:4px 0}
+details.steps ol{margin:8px 0 6px;padding-left:22px;color:var(--cyan);text-shadow:0 0 5px rgba(0,255,255,.35)}
+details.steps li{margin:4px 0}
+.rubric{list-style:none;padding:0}
+.rubric li{margin:5px 0}
+.rubric label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.rubric input{accent-color:var(--pink);width:17px;height:17px;margin-top:2px;flex:0 0 auto}
+.pts{color:var(--cyan);white-space:nowrap}
+.score{font-family:var(--head);font-size:.8rem;color:#7dff9a;margin-top:6px}
+.mist{color:#ffc2e6}
+.card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+select{font-family:var(--mono);font-size:.9rem;color:var(--cyan);background:#0c0018;border:2px solid var(--cyan);border-radius:8px;padding:.55rem;max-width:100%;width:100%}
+select:hover{box-shadow:0 0 14px var(--cyan)}
+
+/* subject view */
+.sub-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sub-icon{font-size:2.6rem;color:var(--pink);text-shadow:0 0 14px var(--pink);font-family:var(--head)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.crit{margin:6px 0 0;padding-left:20px}
+.prob{border:1px solid var(--blue);border-radius:10px;padding:12px;margin:0 0 12px;background:rgba(10,0,25,.6);box-shadow:0 0 8px rgba(0,102,255,.4)}
+.prob .pq{margin:6px 0 10px;white-space:pre-wrap}
+.prob-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.prob-num{font-family:var(--head);color:var(--cyan);font-size:.85rem}
+.key-slot{margin-top:12px}
+.key-slot .card{margin-bottom:0}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:300;background:#12001a;color:#fff;border:2px solid var(--cyan);border-radius:10px;padding:10px 16px;box-shadow:0 0 18px var(--cyan);opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+
+/* print view (clean, paper friendly) */
+#printArea{display:none}
+body.print-view{background:#fff!important;color:#000}
+body.print-view::after{display:none}
+body.print-view .app,body.print-view .bg-layer,body.print-view #toast{display:none!important}
+body.print-view #printArea{display:block;font-family:Georgia,'Times New Roman',serif;font-size:12pt;line-height:1.45;color:#000;background:#fff;max-width:820px;margin:0 auto;padding:24px}
+#printArea h1{font:700 20pt Georgia,serif;margin:0 0 4px}
+#printArea .pmeta{color:#444;margin:0 0 14px;border-bottom:2px solid #000;padding-bottom:8px}
+#printArea .pbar{display:flex;gap:10px;margin-bottom:16px}
+#printArea .pbtn{font:600 11pt Arial,sans-serif;padding:8px 14px;border:1px solid #000;background:#eee;color:#000;border-radius:4px;cursor:pointer}
+#printArea .pitem{break-inside:avoid;page-break-inside:avoid;border-top:1px solid #999;padding:10px 0}
+#printArea h2{font:700 13pt Georgia,serif;margin:0 0 4px}
+#printArea .pq{white-space:pre-wrap;margin:0 0 6px}
+#printArea .pans{font-weight:700;margin:4px 0}
+#printArea ol,#printArea ul{margin:4px 0 6px;padding-left:22px}
+#printArea .ph{font:700 10pt Arial,sans-serif;text-transform:uppercase;margin:6px 0 2px}
+@media print{#printArea .pbar{display:none}body.print-view #printArea{padding:0}}
+
+@media (max-width:600px){
+  .top{padding:12px}.actions{width:100%}.actions .btn{flex:1 1 100%;text-align:center}
+  .thumb{width:100%;flex-basis:100%}.thumb img{max-height:200px}
+}
+@media (prefers-reduced-motion:reduce){.grid-plane,.stars i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg-layer bg-sky" aria-hidden="true"></div>
+<div class="bg-layer stars" id="stars" aria-hidden="true"></div>
+<div class="bg-layer sun" aria-hidden="true"></div>
+<div class="bg-layer grid-floor" aria-hidden="true"><div class="grid-plane"></div></div>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>NEON SCHOLAR</h1>
+      <p>10th Grade Instructor Hub</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn big" id="uploadBtn">&#9650; Upload Multiple Images</button>
+      <button type="button" class="btn cyan" id="printBtn">&#9113; Print View</button>
+      <button type="button" class="btn blue" id="clearBtn">&#10005; Clear Queue</button>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg" multiple hidden>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Subject modules"></nav>
+
+  <main id="main" role="tabpanel" tabindex="-1" aria-live="off">
+    <section id="view-scanner">
+      <div class="panel">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop worksheet images here or press Enter to choose files">
+          <strong>DROP WORKSHEET IMAGES HERE</strong><br>
+          <span class="dim">PNG or JPG &middot; multiple files OK &middot; or press Enter / click to browse</span>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <h2 class="h-sec">&#9654; Processing Queue <span class="dim" id="queueCount"></span></h2>
+        <div class="queue" id="queue"><div class="empty">No images yet. Use &ldquo;Upload Multiple Images&rdquo; to begin.</div></div>
+      </div>
+      <div class="panel pink">
+        <h2 class="h-sec">&#9654; Solution Cards <span class="dim" id="resultCount"></span></h2>
+        <div class="results-panel" id="results" tabindex="0" aria-label="Scrollable solution cards">
+          <div class="empty" id="resultsEmpty">Solution cards will appear here as each image finishes OCR.</div>
+        </div>
+      </div>
+    </section>
+    <section id="view-subject" hidden></section>
+    <section id="view-saved" hidden></section>
+  </main>
+</div>
+
+<div id="printArea" aria-label="Print view"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   DATA: SUBJECTS
+   ===================================================================== */
+const SUBJECTS={
+  geometry:{name:'Geometry',icon:'\u25B3',
+    desc:'Triangles, congruence & similarity, circles, area & perimeter, coordinate geometry, transformations, proofs.',
+    topics:['Triangles','Congruence & Similarity','Circles','Area & Perimeter','Coordinate Geometry','Transformations','Proofs'],
+    criteria:['Correct final answer with units (degrees, cm\u00B2, units).','Names or applies the correct theorem, formula, or postulate.','Work shown step by step; substitutions are visible.','Proofs: every statement is paired with a valid reason in logical order.']},
+  chemistry:{name:'Chemistry',icon:'\u2697',
+    desc:'Atomic structure, balancing equations, stoichiometry, solution concentration, gas laws, acid/base basics.',
+    topics:['Atomic Structure','Balancing Equations','Stoichiometry','Solutions','Gas Laws','Acids & Bases'],
+    criteria:['Correct numerical answer with proper units and reasonable significant figures.','Conservation of atoms / mass is demonstrated (balanced equations, mole ratios).','Dimensional analysis shown (units cancel).','Correct formulas, symbols, and subscripts; no altered subscripts when balancing.']},
+  history:{name:'History',icon:'\u231B',
+    desc:'US and world history timelines, cause & effect, document analysis, essay grading rubrics.',
+    topics:['Timelines','Cause & Effect','Document Analysis','Essays'],
+    criteria:['Accuracy of names, dates, and events.','Clear thesis or claim supported by specific evidence.','Explains cause-and-effect or significance (not just a list of facts).','Organization, clarity, and use of historical vocabulary.']},
+  algebra:{name:'Algebra I & II',icon:'x\u00B2',
+    desc:'Linear equations, systems, quadratics, factoring, functions.',
+    topics:['Linear Equations','Systems','Factoring','Quadratics','Functions'],
+    criteria:['Correct solution, verified by substitution.','Each algebraic step is valid and shown (inverse operations, elimination, factoring).','Order of operations and signs handled correctly.','Answer written in the requested form (ordered pair, factored form, slope-intercept).']},
+  ela:{name:'English / ELA',icon:'\u00B6',
+    desc:'Grammar, literary devices, thesis statements, paragraph structure rubrics.',
+    topics:['Grammar','Literary Devices','Thesis Statements','Paragraph Structure'],
+    criteria:['Correct identification of the device, rule, or structure.','Explanation cites specific words or evidence from the text.','Grammar, punctuation, and spelling are correct in the student\u2019s own writing.','Paragraphs show a clear claim, evidence, and analysis.']},
+  biology:{name:'Biology',icon:'\u2740',
+    desc:'Cells, genetics, photosynthesis, ecology.',
+    topics:['Cells','Genetics','Photosynthesis','Ecology'],
+    criteria:['Correct term or value, spelled and used accurately.','Explains the mechanism or reason, not just the name.','Genetics: Punnett squares are set up and read correctly.','Uses units and data correctly (energy in kJ, percentages, ratios).']}
+};
+const SUBJECT_ORDER=['geometry','chemistry','history','algebra','ela','biology'];
+const TYPE_LABEL={numeric:'Numeric answer',equation:'Equation / expression',mc:'Multiple choice',free:'Free response'};
+const NOTE_LABEL={numeric:'Exact value & acceptable rounding',equation:'Solved form & equivalent forms',mc:'Why the other choices are wrong',free:'Key concepts to look for'};
+
+/* =====================================================================
+   DATA: PROBLEM BANK (42 problems, 7 per subject)
+   P(subject, topic, type, title, question, keywords, answer, notes, steps, rubric[[pts,text]], mistakes, sample)
+   ===================================================================== */
+const PROBLEMS=[];const counters={};
+function P(subject,topic,type,title,q,kw,ans,notes,steps,rubric,mistakes,sample){
+  counters[subject]=(counters[subject]||0)+1;
+  PROBLEMS.push({id:subject+'-'+counters[subject],subject:subject,topic:topic,type:type,title:title,q:q,kw:kw,ans:ans,notes:notes,steps:steps,rubric:rubric,mistakes:mistakes,sample:sample||null});
+}
+
+/* ---------------- GEOMETRY ---------------- */
+P('geometry','Triangles','numeric','Missing Triangle Angle',
+ 'In triangle ABC, angle A = 47\u00B0 and angle B = 68\u00B0. Find the measure of angle C.',
+ ['triangle abc','angle a = 47','angle b = 68','measure of angle c'],
+ '\u2220C = 65\u00B0',
+ ['Exact value: 65 degrees (a whole number, so no rounding is needed).','Accept 65, 65\u00B0, or \u201Cangle C is 65 degrees.\u201D The degree unit is required for full credit.'],
+ ['The interior angles of any triangle add up to 180\u00B0.','Add the known angles: 47\u00B0 + 68\u00B0 = 115\u00B0.','Subtract from 180\u00B0: 180\u00B0 \u2212 115\u00B0 = 65\u00B0.','Check: 47 + 68 + 65 = 180 \u2713'],
+ [[1,'States or uses the triangle angle-sum rule (180\u00B0)'],[1,'Adds the known angles correctly (115\u00B0)'],[1,'Final answer 65\u00B0 with the degree unit']],
+ ['Subtracting from 90\u00B0 or 360\u00B0 instead of 180\u00B0.','Arithmetic slip when adding 47 + 68.','Leaving off the degree unit.']);
+
+P('geometry','Triangles','numeric','Right Triangle Hypotenuse',
+ 'A right triangle has legs of length 9 cm and 12 cm. Find the length of the hypotenuse.',
+ ['hypotenuse','legs of length 9 cm and 12 cm','right triangle'],
+ 'c = 15 cm',
+ ['Exact value: \u221A225 = 15 cm.','Accept \u201C15,\u201D \u201C15 cm,\u201D or \u201C\u221A225 = 15 cm.\u201D Units required.'],
+ ['Use the Pythagorean theorem: a\u00B2 + b\u00B2 = c\u00B2.','Substitute: 9\u00B2 + 12\u00B2 = c\u00B2, so 81 + 144 = c\u00B2.','c\u00B2 = 225.','Take the positive square root: c = \u221A225 = 15 cm.'],
+ [[1,'Writes or uses a\u00B2 + b\u00B2 = c\u00B2'],[1,'Substitutes the legs correctly (81 + 144)'],[1,'Takes the square root and gets 15'],[1,'Includes units (cm)']],
+ ['Adding the legs (9 + 12 = 21).','Forgetting to take the square root (225).','Treating the hypotenuse as a leg and subtracting.']);
+
+P('geometry','Circles','numeric','Area of a Circle',
+ 'A circle has a radius of 7 cm. Find its area. Leave your answer in terms of \u03C0 and also give a decimal rounded to the nearest hundredth.',
+ ['radius of 7 cm','area','circle','nearest hundredth'],
+ 'A = 49\u03C0 cm\u00B2 \u2248 153.94 cm\u00B2',
+ ['Exact value: 49\u03C0 cm\u00B2. Decimal: 153.938\u2026, which rounds to 153.94 cm\u00B2.','If the student uses \u03C0 \u2248 3.14, they get 153.86 cm\u00B2. Accept 153.86\u2013153.94 when the \u03C0 value is stated.'],
+ ['Area of a circle: A = \u03C0r\u00B2.','Substitute r = 7: A = \u03C0(7)\u00B2 = 49\u03C0.','Decimal: 49 \u00D7 3.14159\u2026 = 153.938\u2026 \u2248 153.94.','Units are square centimeters (cm\u00B2).'],
+ [[1,'Uses A = \u03C0r\u00B2'],[1,'Exact answer 49\u03C0'],[1,'Correct decimal (153.94)'],[1,'Square units (cm\u00B2)']],
+ ['Using circumference (2\u03C0r = 14\u03C0 \u2248 43.98).','Computing (\u03C0r)\u00B2 or doubling the radius instead of squaring.','Using the diameter as the radius.','Writing cm instead of cm\u00B2.']);
+
+P('geometry','Coordinate Geometry','numeric','Distance Between Two Points',
+ 'Find the distance between points A(1, 2) and B(7, 10).',
+ ['distance between points','a(1, 2)','b(7, 10)'],
+ 'AB = 10 units',
+ ['Exact value: \u221A100 = 10 units. No rounding needed.'],
+ ['Distance formula: d = \u221A[(x\u2082 \u2212 x\u2081)\u00B2 + (y\u2082 \u2212 y\u2081)\u00B2].','Substitute: d = \u221A[(7 \u2212 1)\u00B2 + (10 \u2212 2)\u00B2] = \u221A(36 + 64).','d = \u221A100 = 10.','Check: this is a 6-8-10 right triangle (scaled 3-4-5).'],
+ [[1,'Writes the distance formula'],[1,'Substitutes correctly (6 and 8)'],[1,'Simplifies to \u221A100'],[1,'Final answer 10 units']],
+ ['Forgetting to square the differences.','Forgetting the final square root (answering 100).','Adding the coordinates instead of subtracting.']);
+
+P('geometry','Congruence & Similarity','numeric','Similar Triangles: Missing Side',
+ 'Triangle ABC ~ triangle DEF. AB = 6, DE = 9, and BC = 8. Find EF.',
+ ['triangle abc ~ triangle def','ab = 6','de = 9','bc = 8','find ef'],
+ 'EF = 12',
+ ['Exact value: 12 (units as given).','Scale factor from ABC to DEF is 3/2 = 1.5.'],
+ ['Similar triangles have proportional corresponding sides: AB/DE = BC/EF.','Set up: 6/9 = 8/EF.','Cross-multiply: 6 \u00B7 EF = 72, so EF = 12.','Check: scale factor 9/6 = 1.5 and 8 \u00D7 1.5 = 12 \u2713'],
+ [[1,'Matches corresponding sides (AB\u2194DE, BC\u2194EF)'],[1,'Sets up a correct proportion'],[1,'Solves correctly for EF = 12']],
+ ['Adding the difference (9 \u2212 6 = 3) to get 11.','Inverting the ratio (getting 5.33).','Matching non-corresponding sides.']);
+
+P('geometry','Transformations','numeric','Reflection Across the x-axis',
+ 'Point P(3, \u22124) is reflected across the x-axis. What are the coordinates of the image P\u2032?',
+ ['reflected across the x-axis','p(3, -4)','coordinates of the image'],
+ 'P\u2032 = (3, 4)',
+ ['Accept (3, 4) written with or without the prime label.','Rule: (x, y) \u2192 (x, \u2212y).'],
+ ['A reflection across the x-axis flips the point vertically.','The x-coordinate stays the same; the y-coordinate changes sign.','(x, y) \u2192 (x, \u2212y), so (3, \u22124) \u2192 (3, 4).','Check: P and P\u2032 are the same distance (4) from the x-axis on opposite sides.'],
+ [[1,'States or uses the rule (x, y) \u2192 (x, \u2212y)'],[1,'Correct coordinates (3, 4)']],
+ ['Negating x instead (reflection across the y-axis gives (\u22123, \u22124)).','Negating both coordinates (that is a 180\u00B0 rotation, giving (\u22123, 4)).','Swapping x and y.']);
+
+P('geometry','Proofs','mc','Choosing a Congruence Postulate',
+ 'Triangles ABC and DEF have AB = DE, \u2220B = \u2220E, and BC = EF. Which postulate proves the triangles congruent?\nA) SSS\nB) SAS\nC) ASA\nD) AAS',
+ ['postulate proves the triangles congruent','ab = de','bc = ef','sss','sas'],
+ 'B) SAS \u2014 \u25B3ABC \u2245 \u25B3DEF',
+ ['A) SSS needs all three pairs of sides; only two are given.','C) ASA needs two pairs of angles with the included side; only one angle is given.','D) AAS needs two pairs of angles and a non-included side; only one angle is given.'],
+ ['List the given parts: side AB = side DE, angle B = angle E, side BC = side EF.','Angle B sits between sides AB and BC, and angle E sits between DE and EF, so the angle is included.','Two sides and the included angle = Side-Angle-Side (SAS).','Conclusion: \u25B3ABC \u2245 \u25B3DEF by SAS (list vertices in matching order).'],
+ [[1,'Identifies the three given congruent parts'],[1,'Verifies the angle is included between the two sides'],[1,'Names SAS and writes a correctly ordered congruence statement']],
+ ['Choosing SSA (not a valid postulate).','Not checking that the angle is between the two sides.','Writing the congruence statement with vertices out of order.']);
+
+/* ---------------- CHEMISTRY ---------------- */
+P('chemistry','Balancing Equations','equation','Balance: Hydrogen + Oxygen',
+ 'Balance the equation: H\u2082 + O\u2082 \u2192 H\u2082O',
+ ['balance the equation','h2 + o2','h2o'],
+ '2H\u2082 + O\u2082 \u2192 2H\u2082O',
+ ['Simplest whole-number coefficients: 2, 1, 2.','Equivalent but not simplest: 4H\u2082 + 2O\u2082 \u2192 4H\u2082O (balanced; award partial credit for not reducing).'],
+ ['Count atoms. Left: 2 H, 2 O. Right: 2 H, 1 O.','Balance oxygen: put 2 in front of H\u2082O. Right now has 4 H and 2 O.','Balance hydrogen: put 2 in front of H\u2082. Left now has 4 H and 2 O.','Check: 4 H = 4 H and 2 O = 2 O \u2713'],
+ [[1,'Counts atoms on each side'],[1,'Balances only with coefficients (subscripts unchanged)'],[1,'Correct coefficients 2, 1, 2']],
+ ['Changing a subscript (H\u2082O\u2082 is hydrogen peroxide, not water).','Stopping after balancing only one element.','Leaving non-simplest coefficients.']);
+
+P('chemistry','Balancing Equations','equation','Balance: Iron Rusting',
+ 'Balance the equation: Fe + O\u2082 \u2192 Fe\u2082O\u2083',
+ ['balance the equation','fe + o2','fe2o3'],
+ '4Fe + 3O\u2082 \u2192 2Fe\u2082O\u2083',
+ ['Simplest whole-number coefficients: 4, 3, 2.'],
+ ['Count atoms. Left: 1 Fe, 2 O. Right: 2 Fe, 3 O.','Oxygen is 2 on the left and 3 on the right; the least common multiple is 6. Use 3 O\u2082 and 2 Fe\u2082O\u2083.','Now the right side has 4 Fe, so put 4 in front of Fe.','Check: Fe 4 = 4 and O 6 = 6 \u2713'],
+ [[1,'Counts atoms correctly'],[1,'Uses the LCM (6) to balance oxygen'],[1,'Balances iron after oxygen'],[1,'Correct coefficients 4, 3, 2']],
+ ['Writing Fe\u2082O\u2083 as Fe\u2082O\u2086 or changing subscripts.','Using 2Fe + 3O\u2082 \u2192 Fe\u2082O\u2083 (O is balanced wrongly).','Forgetting to re-count iron after balancing oxygen.']);
+
+P('chemistry','Stoichiometry','numeric','Grams of Product (Stoichiometry)',
+ 'Using 2H\u2082 + O\u2082 \u2192 2H\u2082O, how many grams of water form when 4.0 g of H\u2082 react completely with excess O\u2082? (Molar masses: H\u2082 = 2.0 g/mol, H\u2082O = 18.0 g/mol)',
+ ['grams of water','4.0 g of h2','excess','molar masses'],
+ '36 g H\u2082O',
+ ['Exact value with the given molar masses: 36 g.','Using unrounded masses (2.016 and 18.015) gives 35.7 g. Accept 35.7\u201336 g.','Two significant figures: 36 g.'],
+ ['Convert grams to moles of H\u2082: 4.0 g \u00F7 2.0 g/mol = 2.0 mol H\u2082.','Use the mole ratio from the equation: 2 mol H\u2082 : 2 mol H\u2082O (1:1), so 2.0 mol H\u2082O form.','Convert moles to grams: 2.0 mol \u00D7 18.0 g/mol = 36 g.'],
+ [[1,'Converts grams of H\u2082 to moles (2.0 mol)'],[1,'Uses the correct mole ratio (1:1)'],[1,'Converts moles of H\u2082O to grams'],[1,'Final answer 36 g with units']],
+ ['Skipping the mole ratio and using grams directly.','Multiplying by the coefficient 2 and getting 72 g.','Using the molar mass of O\u2082 instead of H\u2082O.']);
+
+P('chemistry','Solutions','numeric','Molarity of a Solution',
+ 'What is the molarity of a solution made by dissolving 58.5 g of NaCl in enough water to make 2.0 L of solution? (Molar mass of NaCl = 58.5 g/mol)',
+ ['molarity','58.5 g of nacl','2.0 l of solution'],
+ '0.50 M',
+ ['Exact value: 0.50 mol/L (accept 0.5 M).','Include the unit M (or mol/L).'],
+ ['Convert mass to moles: 58.5 g \u00F7 58.5 g/mol = 1.00 mol NaCl.','Molarity M = moles of solute \u00F7 liters of solution.','M = 1.00 mol \u00F7 2.0 L = 0.50 M.'],
+ [[1,'Converts grams to moles (1.00 mol)'],[1,'Uses M = mol/L'],[1,'Correct value 0.50 with unit M']],
+ ['Dividing liters by moles (getting 2.0).','Using grams instead of moles in the formula.','Forgetting units or using mL without converting.']);
+
+P('chemistry','Gas Laws','numeric','Boyle\u2019s Law',
+ 'A gas occupies 4.0 L at a pressure of 2.0 atm. If the temperature stays constant and the pressure is increased to 8.0 atm, what is the new volume?',
+ ['gas occupies 4.0 l','2.0 atm','8.0 atm','temperature stays constant'],
+ 'V\u2082 = 1.0 L',
+ ['Exact value: 1.0 L.','Accept 1 L or 1000 mL.'],
+ ['Constant temperature and amount of gas: use Boyle\u2019s law, P\u2081V\u2081 = P\u2082V\u2082.','Substitute: (2.0 atm)(4.0 L) = (8.0 atm)(V\u2082).','V\u2082 = 8.0 \u00F7 8.0 = 1.0 L.','Reasonableness: pressure quadrupled, so volume dropped to one quarter \u2713'],
+ [[1,'Identifies Boyle\u2019s law (inverse P\u2013V relationship)'],[1,'Substitutes values correctly'],[1,'Correct answer 1.0 L with units']],
+ ['Treating pressure and volume as directly proportional (getting 16 L).','Using Charles\u2019s law or Gay-Lussac\u2019s law.','Forgetting units.']);
+
+P('chemistry','Atomic Structure','numeric','Subatomic Particles in Carbon-14',
+ 'Carbon-14 has an atomic number of 6. How many protons, neutrons, and electrons are in a neutral atom of carbon-14?',
+ ['carbon-14','atomic number of 6','protons, neutrons, and electrons'],
+ '6 protons, 8 neutrons, 6 electrons',
+ ['All three values are required for full credit.','Mass number = 14, atomic number = 6.'],
+ ['Protons = atomic number = 6.','Neutrons = mass number \u2212 atomic number = 14 \u2212 6 = 8.','A neutral atom has equal protons and electrons, so electrons = 6.','Check: 6 + 8 = 14 \u2713'],
+ [[1,'Protons = 6'],[1,'Neutrons = 14 \u2212 6 = 8'],[1,'Electrons = 6 (neutral atom)']],
+ ['Saying 14 neutrons (confusing mass number with neutron count).','Saying 8 electrons.','Forgetting that a neutral atom has equal protons and electrons.']);
+
+P('chemistry','Acids & Bases','mc','pH of a Strong Acid',
+ 'What is the pH of a 0.001 M HCl solution? (HCl is a strong acid that dissociates completely.)\nA) 1\nB) 3\nC) 7\nD) 11',
+ ['ph of a 0.001 m hcl','strong acid','dissociates completely'],
+ 'B) pH = 3',
+ ['A) pH 1 would require 0.1 M H\u207A, which is 100 times more concentrated.','C) pH 7 is neutral (pure water).','D) pH 11 is basic. It confuses pH with pOH (pOH = 11 would give pH 3).'],
+ ['HCl dissociates completely, so [H\u207A] = 0.001 M = 1 \u00D7 10\u207B\u00B3 M.','pH = \u2212log[H\u207A] = \u2212log(10\u207B\u00B3).','pH = 3.'],
+ [[1,'Recognizes [H\u207A] equals the acid concentration'],[1,'Uses pH = \u2212log[H\u207A]'],[1,'Chooses B (pH = 3)']],
+ ['Forgetting the negative sign in the log.','Confusing pH and pOH.','Assuming a weak-acid calculation is needed for HCl.']);
+
+/* ---------------- HISTORY ---------------- */
+P('history','Cause & Effect','mc','Entry into World War II',
+ 'Which event directly led the United States to enter World War II in December 1941?\nA) The sinking of the Lusitania\nB) The attack on Pearl Harbor\nC) The Zimmermann Telegram\nD) The Battle of Midway',
+ ['enter world war ii','december 1941','pearl harbor','lusitania'],
+ 'B) The attack on Pearl Harbor',
+ ['A) The Lusitania sank in 1915 and relates to World War I.','C) The Zimmermann Telegram (1917) pushed the US into World War I.','D) Midway was fought in June 1942, after the US had already entered the war.'],
+ ['On December 7, 1941, Japan attacked the US naval base at Pearl Harbor, Hawaii.','On December 8, Congress declared war on Japan at President Roosevelt\u2019s request.','Germany and Italy declared war on the US a few days later (December 11).','The other choices are from WWI or occurred after the US entered WWII.'],
+ [[1,'Selects Pearl Harbor'],[1,'Gives context (Japan, December 7, 1941)'],[1,'Explains why at least one other choice is wrong']],
+ ['Choosing WWI events (Lusitania, Zimmermann Telegram).','Choosing Midway, which came afterward.','Giving the wrong date.']);
+
+P('history','Timelines','free','Order the Events',
+ 'Put these events in chronological order: (1) Louisiana Purchase (2) Declaration of Independence (3) Start of the Civil War (4) Signing of the U.S. Constitution.',
+ ['chronological order','louisiana purchase','declaration of independence','start of the civil war'],
+ '2 \u2192 4 \u2192 1 \u2192 3',
+ ['Declaration of Independence: 1776.','Constitution signed: 1787.','Louisiana Purchase: 1803.','Civil War begins (Fort Sumter): 1861.'],
+ ['Place the Declaration of Independence first (1776).','The Constitution was signed at the Philadelphia convention in 1787.','Jefferson completed the Louisiana Purchase in 1803.','The Civil War began in April 1861.','Order: 2, 4, 1, 3.'],
+ [[2,'All four events in the correct order (2 \u2192 4 \u2192 1 \u2192 3)'],[1,'Gives the correct date (or decade) for at least three events'],[1,'Brief justification of the order']],
+ ['Putting the Constitution before the Declaration.','Placing the Louisiana Purchase after the Civil War.','Listing dates with no ordering.'],
+ 'The Declaration of Independence (1776) announced the colonies\u2019 break from Britain, and the Constitution (1787) replaced the weak Articles of Confederation with a stronger national government. Thomas Jefferson then doubled the nation\u2019s size with the Louisiana Purchase in 1803. Finally, tensions over slavery and states\u2019 rights erupted into the Civil War in 1861, so the correct order is 2, 4, 1, 3.');
+
+P('history','Cause & Effect','free','Causes of World War I',
+ 'Explain how the assassination of Archduke Franz Ferdinand in 1914 led to World War I. Identify at least two underlying causes.',
+ ['archduke franz ferdinand','assassination','world war i','underlying causes'],
+ 'The assassination was the spark; militarism, alliances, imperialism, and nationalism were the underlying causes (M.A.I.N.).',
+ ['Franz Ferdinand, heir to Austria-Hungary, was killed in Sarajevo on June 28, 1914 by Gavrilo Princip, a Serbian nationalist.','Austria-Hungary issued an ultimatum to Serbia and declared war; alliance obligations then pulled in Russia, Germany, France, and Britain.','Underlying causes: militarism (arms race), alliance system, imperialism (colonial rivalry), nationalism (e.g., in the Balkans).'],
+ ['State what happened: the Archduke was assassinated in Sarajevo, June 1914.','Explain the immediate reaction: Austria-Hungary blamed Serbia and declared war.','Show the alliance chain: Russia backed Serbia, Germany backed Austria-Hungary, France and Britain were tied to Russia.','Name underlying causes (MAIN) and explain why they made a local crisis a world war.'],
+ [[1,'Identifies who, where, and when of the assassination'],[1,'Explains the chain reaction of ultimatum, declarations, and alliances'],[1,'Names at least two underlying causes (militarism, alliances, imperialism, nationalism)'],[1,'Clear cause-and-effect organization']],
+ ['Calling the assassination the only cause.','Confusing causes of WWI with WWII.','Listing causes without explaining how they connect.'],
+ 'The assassination of Archduke Franz Ferdinand in Sarajevo on June 28, 1914 was the spark, but long-term tensions made war almost inevitable. After a Serbian nationalist killed the heir to the Austro-Hungarian throne, Austria-Hungary declared war on Serbia, and Europe\u2019s tangled alliance system pulled Russia, Germany, France, and Britain into the conflict. Militarism had created huge armies ready to mobilize, and nationalism and imperial rivalry had left the great powers suspicious of one another, so a regional crisis quickly became a world war.');
+
+P('history','Document Analysis','free','Document Analysis: Declaration of Independence',
+ '\u201CWe hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.\u201D \u2014 Declaration of Independence, 1776.\nWhich Enlightenment thinker most influenced this idea of natural rights, and what does the passage say about the purpose of government?',
+ ['declaration of independence','natural rights','enlightenment thinker','life, liberty and the pursuit of happiness'],
+ 'John Locke \u2014 people have natural rights to life, liberty, and property, and government exists to protect those rights.',
+ ['Locke argued that rights exist before government and that government rests on the consent of the governed.','Jefferson replaced \u201Cproperty\u201D with \u201Cthe pursuit of Happiness.\u201D','Not Hobbes (favored strong rule), Montesquieu (separation of powers), or Rousseau (general will), though partial credit for any Enlightenment link.'],
+ ['Read the passage: rights are \u201Cunalienable\u201D and come from nature/the Creator, not from a king.','Match the idea to the Enlightenment thinker who argued for natural rights: John Locke.','Explain the implication: if rights come first, government\u2019s purpose is to secure them.','Add the consequence: when government fails to protect rights, people may alter or abolish it.'],
+ [[1,'Names John Locke'],[1,'Defines natural rights (life, liberty, property/happiness)'],[1,'States that government\u2019s purpose is to protect those rights'],[1,'Quotes or refers to the passage as evidence']],
+ ['Naming Hobbes or Montesquieu.','Saying rights are given by the government or king.','Summarizing the passage without answering both parts of the question.'],
+ 'The passage reflects the ideas of Enlightenment philosopher John Locke, who argued that people are born with natural rights to life, liberty, and property. By calling these rights \u201Cunalienable,\u201D Jefferson claims they come from nature, not from a king, so no ruler can legitimately take them away. This means government\u2019s purpose is to protect those rights, and a government that fails to do so loses the consent of the governed and can be changed or replaced.');
+
+P('history','Essays','free','Essay: Effects of the Industrial Revolution',
+ 'Explain two major social effects of the Industrial Revolution (c. 1760\u20131840) on workers and cities.',
+ ['industrial revolution','social effects','workers and cities'],
+ 'Key effects: urbanization and crowded cities; factory work with harsh conditions (including child labor); growth of the middle class; later labor reforms and unions.',
+ ['Urbanization: people moved from farms to cities for factory jobs; cities grew crowded, polluted, and unsanitary.','Factory system: long hours, low pay, dangerous conditions, child labor; led to labor unions and reform laws.','Other acceptable effects: rise of a middle class, new transportation, class divisions.'],
+ ['State a clear thesis naming two effects.','Develop effect 1 with specific evidence (e.g., Manchester\u2019s rapid growth).','Develop effect 2 with specific evidence (e.g., child labor and the Factory Acts).','Conclude by linking the effects to long-term change.'],
+ [[1,'Clear thesis naming two social effects'],[2,'Each effect supported with specific, accurate evidence (1 pt each)'],[1,'Explains why/how the effect happened (cause and effect)'],[1,'Organization and historical vocabulary']],
+ ['Listing economic facts only (inventions) without social effects.','Vague claims such as \u201Cthings changed a lot.\u201D','Mixing up the first and second Industrial Revolutions.'],
+ 'One major social effect of the Industrial Revolution was rapid urbanization. As factories opened, thousands of families left farms for cities like Manchester, where housing was crowded and sanitation was poor. A second effect was a harsh new factory system: workers, including children, labored twelve or more hours a day for low pay in dangerous conditions. These hardships eventually led to labor unions and reform laws, showing how industrialization transformed both city life and the rights of workers.');
+
+P('history','Cause & Effect','mc','Treaty of Versailles',
+ 'The Treaty of Versailles (1919) formally ended World War I. Which provision required Germany to accept responsibility for the war?\nA) The Fourteen Points\nB) The War Guilt Clause (Article 231)\nC) The Monroe Doctrine\nD) The Truman Doctrine',
+ ['treaty of versailles','accept responsibility for the war','war guilt clause'],
+ 'B) The War Guilt Clause (Article 231)',
+ ['A) The Fourteen Points were Wilson\u2019s peace proposals, not a Germany-specific provision.','C) The Monroe Doctrine (1823) set US policy toward the Western Hemisphere.','D) The Truman Doctrine (1947) was a Cold War policy.'],
+ ['The Treaty of Versailles ended WWI with Germany.','Article 231, the \u201Cwar guilt\u201D clause, made Germany accept responsibility.','This justified reparations, territorial losses, and military limits.','Many historians link German resentment of these terms to later instability.'],
+ [[1,'Chooses B'],[1,'Explains what Article 231 required'],[1,'Explains why at least one other choice is wrong']],
+ ['Choosing the Fourteen Points.','Mixing up WWI and WWII treaties.','Ignoring the dates of the Monroe and Truman doctrines.']);
+
+P('history','Timelines','free','Cuban Missile Crisis',
+ 'In what year did the Cuban Missile Crisis occur, and how was it resolved?',
+ ['cuban missile crisis','how was it resolved'],
+ '1962 (October). The USSR agreed to remove its missiles from Cuba; the US pledged not to invade Cuba and secretly agreed to remove its missiles from Turkey.',
+ ['Date: October 1962 (a 13-day standoff).','Kennedy imposed a naval \u201Cquarantine\u201D around Cuba.','Khrushchev withdrew the missiles; the US promised not to invade Cuba and privately agreed to remove Jupiter missiles from Turkey.'],
+ ['Identify the year: 1962.','Describe the trigger: US spy planes found Soviet missile sites in Cuba.','Describe the US response: a naval quarantine and diplomacy.','Describe the resolution: Soviet withdrawal in exchange for a US no-invasion pledge and the secret Turkey deal.'],
+ [[1,'Correct year (1962)'],[1,'Explains the trigger (Soviet missiles in Cuba)'],[2,'Describes the resolution (Soviet withdrawal and US concessions)']],
+ ['Giving the wrong year (1961 Bay of Pigs or 1963).','Saying the crisis ended in war.','Forgetting the US concession.'],
+ 'The Cuban Missile Crisis took place in October 1962 after US reconnaissance flights discovered Soviet nuclear missile sites in Cuba. President Kennedy ordered a naval quarantine of the island while negotiating with Soviet leader Khrushchev. The crisis ended when the Soviet Union agreed to remove its missiles, and the United States promised not to invade Cuba and secretly agreed to remove its own missiles from Turkey.');
+
+/* ---------------- ALGEBRA ---------------- */
+P('algebra','Linear Equations','equation','Solve a Two-Step Equation',
+ 'Solve for x: 3x + 7 = 22',
+ ['solve for x','3x + 7 = 22'],
+ 'x = 5',
+ ['Accept x = 5 or the solution set {5}.'],
+ ['Subtract 7 from both sides: 3x = 15.','Divide both sides by 3: x = 5.','Check: 3(5) + 7 = 22 \u2713'],
+ [[1,'Subtracts 7 from both sides'],[1,'Divides by 3 to get x = 5'],[1,'Verifies by substitution']],
+ ['Adding 7 instead of subtracting.','Dividing only one term by 3.','Not checking the answer.']);
+
+P('algebra','Systems','equation','System of Equations by Elimination',
+ 'Solve the system: x + y = 10 and x \u2212 y = 4',
+ ['solve the system','x + y = 10','x - y = 4'],
+ '(x, y) = (7, 3)',
+ ['Accept x = 7, y = 3 or (7, 3).','Any valid method (substitution, graphing, elimination) earns full credit.'],
+ ['Add the two equations to eliminate y: 2x = 14, so x = 7.','Substitute into x + y = 10: 7 + y = 10, so y = 3.','Check: 7 + 3 = 10 and 7 \u2212 3 = 4 \u2713'],
+ [[1,'Chooses a valid method and eliminates a variable'],[1,'Correct x = 7'],[1,'Correct y = 3'],[1,'Verifies in both equations']],
+ ['Subtracting when the y-terms should be added.','Finding x but forgetting y.','Writing the ordered pair as (3, 7).']);
+
+P('algebra','Factoring','equation','Factor a Trinomial',
+ 'Factor completely: x\u00B2 + 5x + 6',
+ ['factor completely','x2 + 5x + 6'],
+ '(x + 2)(x + 3)',
+ ['Equivalent: (x + 3)(x + 2). Order of factors does not matter.','Check by FOIL: x\u00B2 + 3x + 2x + 6 = x\u00B2 + 5x + 6.'],
+ ['Find two numbers that multiply to 6 and add to 5: 2 and 3.','Write the factors: (x + 2)(x + 3).','Check with FOIL: x\u00B2 + 3x + 2x + 6 = x\u00B2 + 5x + 6 \u2713'],
+ [[1,'Finds the pair 2 and 3 (product 6, sum 5)'],[1,'Writes correct factored form'],[1,'Checks by multiplying']],
+ ['Choosing 1 and 6 (sum 7).','Using wrong signs.','Leaving the answer as x(x + 5) + 6.']);
+
+P('algebra','Quadratics','equation','Solve a Quadratic by Factoring',
+ 'Solve by factoring: x\u00B2 \u2212 5x + 6 = 0',
+ ['solve by factoring','x2 - 5x + 6 = 0'],
+ 'x = 2 or x = 3',
+ ['Both solutions are required. Accept {2, 3}.'],
+ ['Find two numbers that multiply to 6 and add to \u22125: \u22122 and \u22123.','Factor: (x \u2212 2)(x \u2212 3) = 0.','Zero product property: x \u2212 2 = 0 or x \u2212 3 = 0.','Solutions: x = 2 and x = 3. Check: 4 \u2212 10 + 6 = 0 \u2713 and 9 \u2212 15 + 6 = 0 \u2713'],
+ [[1,'Correct factoring (x \u2212 2)(x \u2212 3)'],[1,'Applies the zero product property'],[1,'Both solutions x = 2 and x = 3']],
+ ['Giving x = \u22122 and x = \u22123 (sign error).','Giving only one solution.','Not setting each factor equal to zero.']);
+
+P('algebra','Quadratics','numeric','Quadratic Formula',
+ 'Use the quadratic formula to solve 2x\u00B2 + 3x \u2212 2 = 0.',
+ ['quadratic formula','2x2 + 3x - 2 = 0'],
+ 'x = 1/2 or x = \u22122',
+ ['Exact values: x = 1/2 (0.5) and x = \u22122. Both required.','Alternative method: (2x \u2212 1)(x + 2) = 0 gives the same roots.'],
+ ['Identify a = 2, b = 3, c = \u22122.','Discriminant: b\u00B2 \u2212 4ac = 9 \u2212 4(2)(\u22122) = 9 + 16 = 25.','x = (\u22123 \u00B1 \u221A25) \u00F7 4 = (\u22123 \u00B1 5) \u00F7 4.','x = 2/4 = 1/2 or x = \u22128/4 = \u22122.','Check: 2(1/4) + 3/2 \u2212 2 = 0 \u2713 and 2(4) \u2212 6 \u2212 2 = 0 \u2713'],
+ [[1,'Identifies a, b, c correctly'],[1,'Computes the discriminant (25)'],[1,'Applies \u00B1 correctly'],[1,'Both roots: 1/2 and \u22122']],
+ ['Sign error on c (computing 9 \u2212 16).','Dividing by 2 instead of 2a = 4.','Reporting only one root.']);
+
+P('algebra','Functions','numeric','Evaluate a Function',
+ 'If f(x) = 2x\u00B2 \u2212 3x + 1, find f(3).',
+ ['f(x) = 2x2 - 3x + 1','find f(3)'],
+ 'f(3) = 10',
+ ['Exact value: 10.'],
+ ['Substitute x = 3: f(3) = 2(3)\u00B2 \u2212 3(3) + 1.','Square first: 2(9) \u2212 9 + 1.','Multiply: 18 \u2212 9 + 1.','Add and subtract: 10.'],
+ [[1,'Substitutes 3 for x'],[1,'Follows order of operations (square before multiplying)'],[1,'Correct result 10']],
+ ['Computing (2\u00B73)\u00B2 = 36.','Dropping the +1.','Sign error on the \u22123x term.']);
+
+P('algebra','Linear Equations','equation','Equation of a Line from Two Points',
+ 'Find the equation of the line through (2, 3) and (6, 11) in slope-intercept form.',
+ ['slope-intercept form','through (2, 3) and (6, 11)','equation of the line'],
+ 'y = 2x \u2212 1',
+ ['Equivalent forms: y \u2212 3 = 2(x \u2212 2), or 2x \u2212 y = 1.','Slope-intercept form y = mx + b is requested, so award full credit only for y = 2x \u2212 1.'],
+ ['Slope: m = (11 \u2212 3) \u00F7 (6 \u2212 2) = 8 \u00F7 4 = 2.','Use point (2, 3) in y = mx + b: 3 = 2(2) + b, so b = \u22121.','Equation: y = 2x \u2212 1.','Check (6, 11): 2(6) \u2212 1 = 11 \u2713'],
+ [[1,'Correct slope m = 2'],[1,'Solves for the y-intercept b = \u22121'],[1,'Writes y = 2x \u2212 1'],[1,'Verifies with the second point']],
+ ['Computing slope as run over rise (1/2).','Using the wrong sign for b.','Leaving the answer in point-slope form when slope-intercept is requested.']);
+
+/* ---------------- ELA ---------------- */
+P('ela','Literary Devices','free','Identify the Literary Device: Personification',
+ 'Identify the literary device in this sentence and explain how you know: \u201CThe wind whispered through the trees.\u201D',
+ ['literary device','the wind whispered through the trees'],
+ 'Personification',
+ ['The wind (nonhuman) is given a human action (whispering).','Do not accept metaphor or simile: there is no direct comparison and no \u201Clike/as.\u201D'],
+ ['Look at the subject: \u201Cwind\u201D is not human.','Look at the verb: \u201Cwhispered\u201D is a human action.','Giving human qualities to a nonhuman thing is personification.'],
+ [[1,'Names personification'],[1,'Explains that a nonhuman thing (wind) does a human action (whisper)']],
+ ['Calling it a simile (there is no \u201Clike\u201D or \u201Cas\u201D).','Calling it a metaphor.','Naming the device without explaining.'],
+ 'This sentence uses personification because the wind, which is not a person, is described as whispering, an action only a human can do. The author gives the wind a quiet, secretive quality that sets a gentle mood.');
+
+P('ela','Grammar','mc','Their / There / They\u2019re',
+ 'Choose the correct word: \u201C____ going to submit the essay before the deadline.\u201D\nA) Their\nB) There\nC) They\u2019re\nD) Theyre',
+ ['choose the correct word','going to submit the essay','before the deadline'],
+ 'C) They\u2019re',
+ ['A) \u201CTheir\u201D is possessive (their essay).','B) \u201CThere\u201D refers to a place or introduces a clause (there is).','D) \u201CTheyre\u201D is not a standard spelling; the apostrophe is required.'],
+ ['Test by expanding: \u201CThey are going to submit the essay\u2026\u201D works.','So the contraction they\u2019re (they are) is correct.'],
+ [[1,'Selects C'],[1,'Explains the \u201Cthey are\u201D test or why others fail']],
+ ['Choosing \u201CTheir\u201D out of habit.','Omitting the apostrophe.','Confusing \u201Cthere\u201D with a contraction.']);
+
+P('ela','Thesis Statements','mc','Strongest Thesis Statement',
+ 'Which sentence is the strongest thesis statement for an essay on school start times?\nA) Many schools start early in the morning.\nB) I will write about school start times.\nC) Schools should start later because teenagers need more sleep, which improves grades and health.\nD) Some students like sleeping in.',
+ ['strongest thesis statement','school start times'],
+ 'C) Schools should start later because teenagers need more sleep, which improves grades and health.',
+ ['A) States a fact, not an arguable claim.','B) Announces a topic instead of making a claim.','D) A vague observation with no argument or reasoning.'],
+ ['A strong thesis is specific, arguable, and previews reasons.','C takes a position (schools should start later) and gives reasons (sleep, grades, health).','A is a fact, B is an announcement, and D is vague.'],
+ [[1,'Selects C'],[1,'Names the qualities of a strong thesis (specific, arguable, reasons)'],[1,'Explains why at least one other choice fails']],
+ ['Choosing a factual statement.','Choosing an announcement (\u201CI will write about\u2026\u201D).','Choosing the longest answer without checking for a claim.']);
+
+P('ela','Literary Devices','free','Simile or Metaphor?',
+ 'Is the following a simile or a metaphor? \u201CThe classroom was as quiet as a tomb.\u201D Explain how you know.',
+ ['simile or a metaphor','the classroom was as quiet as a tomb'],
+ 'Simile',
+ ['It compares two unlike things (a classroom and a tomb) using \u201Cas \u2026 as.\u201D','A metaphor would say the classroom \u201Cwas a tomb\u201D without \u201Clike\u201D or \u201Cas.\u201D'],
+ ['Look for comparison words: \u201Cas \u2026 as.\u201D','The phrase compares the classroom\u2019s silence to a tomb\u2019s silence.','A comparison that uses \u201Clike\u201D or \u201Cas\u201D is a simile.'],
+ [[1,'Identifies simile'],[1,'Cites \u201Cas \u2026 as\u201D (or like/as) as the reason']],
+ ['Calling it a metaphor.','Not citing the comparison word.','Calling it hyperbole without explanation.'],
+ 'This sentence is a simile because it directly compares the quiet classroom to a tomb using the words \u201Cas \u2026 as.\u201D The comparison stresses how silent and heavy the room feels.');
+
+P('ela','Grammar','equation','Fix a Comma Splice',
+ 'Rewrite this comma splice as a correct sentence: \u201CI wanted to go outside, it was raining.\u201D',
+ ['comma splice','i wanted to go outside, it was raining'],
+ 'I wanted to go outside, but it was raining.',
+ ['Accept any correct fix:','\u2022 Coordinating conjunction: \u201CI wanted to go outside, but it was raining.\u201D','\u2022 Semicolon: \u201CI wanted to go outside; it was raining.\u201D','\u2022 Two sentences: \u201CI wanted to go outside. It was raining.\u201D','\u2022 Subordinate clause: \u201CI wanted to go outside, although it was raining.\u201D'],
+ ['Spot the error: two independent clauses are joined by only a comma.','Choose a fix: add a coordinating conjunction after the comma, use a semicolon, split into two sentences, or subordinate one clause.','Reread for sense and punctuation.'],
+ [[1,'Identifies the comma splice (two independent clauses joined by a comma)'],[2,'Provides a grammatically correct rewrite']],
+ ['Adding a conjunction but removing the comma (\u201C\u2026outside but it was raining\u201D is acceptable only for short clauses).','Using a semicolon with a conjunction.','Changing the meaning.']);
+
+P('ela','Paragraph Structure','free','Parts of an Analytical Paragraph',
+ 'List the four essential parts of a well-structured analytical paragraph and describe the job of each.',
+ ['analytical paragraph','four essential parts','well-structured'],
+ 'Topic sentence, evidence, analysis, concluding/transition sentence.',
+ ['Topic sentence: states the main claim.','Evidence: a quote, fact, or example from the text.','Analysis: explains how the evidence proves the claim.','Concluding/transition sentence: wraps up and links to the next idea.'],
+ ['Start with the topic sentence (the claim).','Add evidence that supports the claim.','Add analysis that explains the evidence.','Finish with a concluding or transition sentence.'],
+ [[1,'Topic sentence with its job'],[1,'Evidence with its job'],[1,'Analysis/commentary with its job'],[1,'Concluding/transition sentence with its job']],
+ ['Listing evidence but no analysis.','Naming only three parts.','Describing parts without explaining their purpose.'],
+ 'An analytical paragraph begins with a topic sentence that states the claim, such as that Fitzgerald uses the green light to show Gatsby\u2019s longing. Next the writer supplies evidence, for example the moment Gatsby reaches toward the light across the bay. The analysis then explains how this detail shows his dream is distant and out of reach. A concluding sentence closes the paragraph and transitions to the next point about how the dream shapes his choices.');
+
+P('ela','Literary Devices','mc','Types of Irony',
+ 'Which type of irony is shown here? A fire station burns down while the firefighters are away at a call.\nA) Verbal irony\nB) Situational irony\nC) Dramatic irony\nD) Hyperbole',
+ ['type of irony','fire station burns down','firefighters'],
+ 'B) Situational irony',
+ ['A) Verbal irony is when a speaker says the opposite of what is meant.','C) Dramatic irony is when the audience knows something the characters do not.','D) Hyperbole is deliberate exaggeration, not irony.'],
+ ['Situational irony: the outcome is the opposite of what we expect.','Firefighters protect against fires, so their own station burning is the opposite of expectation.'],
+ [[1,'Selects B'],[1,'Explains the opposite-of-expected outcome']],
+ ['Choosing verbal irony (no speaker is saying the opposite).','Confusing dramatic and situational irony.','Choosing hyperbole.']);
+
+/* ---------------- BIOLOGY ---------------- */
+P('biology','Photosynthesis','mc','Site of Photosynthesis',
+ 'Which organelle is the site of photosynthesis in plant cells?\nA) Mitochondrion\nB) Chloroplast\nC) Ribosome\nD) Golgi apparatus',
+ ['site of photosynthesis','organelle','plant cells'],
+ 'B) Chloroplast',
+ ['A) Mitochondria carry out cellular respiration and make ATP.','C) Ribosomes build proteins.','D) The Golgi apparatus modifies, sorts, and packages proteins.'],
+ ['Photosynthesis needs chlorophyll to capture light.','Chlorophyll is located in chloroplasts (thylakoids and stroma).','Therefore photosynthesis occurs in the chloroplast.'],
+ [[1,'Selects chloroplast'],[1,'Mentions chlorophyll or light capture'],[1,'Explains why another choice is wrong']],
+ ['Choosing mitochondrion (respiration, not photosynthesis).','Choosing a structure that exists in animal cells too.','Spelling errors that obscure the term.']);
+
+P('biology','Genetics','numeric','Monohybrid Cross (Bb \u00D7 Bb)',
+ 'In pea plants, purple flowers (B) are dominant to white flowers (b). Cross two heterozygous plants (Bb \u00D7 Bb). Give the genotype ratio, the phenotype ratio, and the probability of a white-flowered offspring.',
+ ['purple flowers','dominant','bb','punnett','white-flowered'],
+ 'Genotypes 1 BB : 2 Bb : 1 bb; phenotypes 3 purple : 1 white; P(white) = 1/4 = 25%',
+ ['Exact probability: 1/4 = 0.25 = 25%.','Accept 3:1 for the phenotype ratio.'],
+ ['Set up a Punnett square with B and b on each axis.','Fill in: BB, Bb, Bb, bb.','Genotype ratio: 1 BB : 2 Bb : 1 bb.','Purple = BB or Bb (3 of 4); white = bb (1 of 4).','Probability of white = 1/4 = 25%.'],
+ [[1,'Correct Punnett square'],[1,'Genotype ratio 1:2:1'],[1,'Phenotype ratio 3:1'],[1,'Probability 1/4 or 25%']],
+ ['Giving 1:1 or 1:2:1 for the phenotype ratio.','Counting Bb as white.','Forgetting that Bb produces two different gametes.']);
+
+P('biology','Photosynthesis','equation','Photosynthesis Equation',
+ 'Write the balanced chemical equation for photosynthesis.',
+ ['balanced chemical equation for photosynthesis','photosynthesis'],
+ '6CO\u2082 + 6H\u2082O + light energy \u2192 C\u2086H\u2081\u2082O\u2086 + 6O\u2082',
+ ['Equivalent: 6CO\u2082 + 6H\u2082O \u2192 C\u2086H\u2081\u2082O\u2086 + 6O\u2082 (light energy written above the arrow is acceptable).','Both the reactants and products must be balanced for full credit.'],
+ ['Reactants: carbon dioxide and water. Products: glucose and oxygen.','Balance carbon: glucose has 6 C, so use 6 CO\u2082.','Balance hydrogen: glucose has 12 H, so use 6 H\u2082O.','Check oxygen: left 12 + 6 = 18; right 6 (glucose) + 12 (6 O\u2082) = 18 \u2713'],
+ [[1,'Correct reactants (CO\u2082, H\u2082O) and light energy'],[1,'Correct products (C\u2086H\u2081\u2082O\u2086, O\u2082)'],[1,'Balanced coefficients (6, 6, 1, 6)']],
+ ['Writing the reverse (cellular respiration).','Balanced carbon but not oxygen.','Changing subscripts instead of coefficients.']);
+
+P('biology','Ecology','numeric','The 10% Energy Rule',
+ 'In a food chain, producers contain 10,000 kJ of energy. Using the 10% rule, how much energy is available to the secondary consumers?',
+ ['10% rule','producers contain 10,000 kj','secondary consumers'],
+ '100 kJ',
+ ['Exact value: 100 kJ (10,000 \u00D7 0.10 \u00D7 0.10).'],
+ ['About 10% of energy passes from each trophic level to the next.','Producers to primary consumers: 10,000 \u00D7 0.10 = 1,000 kJ.','Primary to secondary consumers: 1,000 \u00D7 0.10 = 100 kJ.'],
+ [[1,'Applies 10% to the first transfer (1,000 kJ)'],[1,'Applies 10% to the second transfer (100 kJ)'],[1,'Correct unit (kJ)']],
+ ['Stopping after one transfer (1,000 kJ).','Mixing up trophic levels (using tertiary: 10 kJ).','Multiplying instead of taking 10%.']);
+
+P('biology','Cells','free','Powerhouse of the Cell',
+ 'Name the organelle known as the \u201Cpowerhouse of the cell\u201D and explain what process it carries out.',
+ ['powerhouse of the cell','organelle'],
+ 'Mitochondrion \u2014 carries out cellular respiration to produce ATP.',
+ ['Cellular respiration: glucose + O\u2082 \u2192 CO\u2082 + H\u2082O + ATP.','ATP is the cell\u2019s usable energy currency.','Folded inner membrane (cristae) increases surface area.'],
+ ['Name the organelle: mitochondrion (plural mitochondria).','Explain its function: it breaks down glucose with oxygen to release energy.','State the product: ATP, used for cell activities.'],
+ [[1,'Names the mitochondrion'],[1,'Identifies cellular respiration'],[1,'States that ATP is produced']],
+ ['Naming the nucleus or chloroplast.','Saying mitochondria \u201Ccreate\u201D energy (they convert it).','Confusing respiration with photosynthesis.'],
+ 'The mitochondrion is called the powerhouse of the cell because it carries out cellular respiration. Inside the mitochondrion, glucose and oxygen are used to produce ATP, the usable form of energy that powers activities such as movement and protein building. Cells that need more energy, such as muscle cells, contain more mitochondria.');
+
+P('biology','Genetics','equation','DNA Complementary Strand',
+ 'A DNA strand has the base sequence ATGCCGTA. Write the complementary strand.',
+ ['dna strand','base sequence','atgccgta','complementary strand'],
+ 'TACGGCAT',
+ ['Base pairing rules: A\u2013T and G\u2013C.','If ATGCCGTA were a template read by RNA polymerase, the mRNA would be UACGGCAU.'],
+ ['Pair each base: A\u2192T, T\u2192A, G\u2192C, C\u2192G, C\u2192G, G\u2192C, T\u2192A, A\u2192T.','Write the result: TACGGCAT.','Check: every A has T and every G has C \u2713'],
+ [[1,'Uses A\u2013T and G\u2013C pairing'],[2,'Correct complementary strand TACGGCAT']],
+ ['Using U instead of T in DNA.','Pairing A with G or C with T.','Writing the sequence in the wrong order.']);
+
+P('biology','Cells','mc','Osmosis in a Red Blood Cell',
+ 'A red blood cell is placed in distilled water. What will most likely happen, and why?\nA) It shrinks because water leaves the cell\nB) It swells and may burst because water enters the cell by osmosis\nC) Nothing happens because the cell membrane blocks water\nD) It shrinks because salt enters the cell',
+ ['red blood cell','distilled water','osmosis'],
+ 'B) It swells and may burst because water enters the cell by osmosis',
+ ['A) Water would leave the cell only in a hypertonic solution (high solute outside).','C) The membrane is selectively permeable and water crosses it.','D) Distilled water contains no salt.'],
+ ['Distilled water has no solutes, so it is hypotonic compared to the cell.','Water moves by osmosis from low solute (outside) to high solute (inside).','Animal cells have no cell wall, so the cell swells and may lyse (burst).'],
+ [[1,'Selects B'],[1,'Uses the term osmosis or hypotonic'],[1,'Explains the direction of water movement']],
+ ['Describing a hypertonic situation instead (shrinking).','Forgetting that animal cells lack a cell wall.','Thinking solutes, not water, move across the membrane.']);
+
+/* =====================================================================
+   MATCHING ENGINE
+   ===================================================================== */
+const STOP=new Set(['the','and','for','with','that','this','from','what','which','are','was','has','have','its','how','you','your','each','then','than','answer','show','work','using','use','give','write','one','two','also','into','will','can','not','all']);
+function norm(s){
+  s=String(s).toLowerCase();
+  s=s.replace(/[\u2080-\u2089]/g,function(c){return String(c.charCodeAt(0)-0x2080)});
+  s=s.replace(/[\u2070\u00B9\u00B2\u00B3\u2074-\u2079]/g,function(c){return String('\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076\u2077\u2078\u2079'.indexOf(c))});
+  s=s.replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u2018\u2019\u2032]/g,"'").replace(/\^/g,'').replace(/[\u2192\u2190]|->/g,' ');
+  return s;
+}
+function compact(s){return norm(s).replace(/[^a-z0-9+\-=\/.]/g,'')}
+function tokens(s){
+  const m=norm(s).match(/[a-z0-9]+(?:\.\d+)?/g)||[];
+  return m.filter(function(t){return /^\d+(\.\d+)?$/.test(t)||(t.length>=2&&!STOP.has(t))});
+}
+function lev(a,b){
+  if(a===b)return 0;
+  let prev=[],cur=[],i,j;
+  for(j=0;j<=b.length;j++)prev[j]=j;
+  for(i=1;i<=a.length;i++){
+    cur=[i];
+    for(j=1;j<=b.length;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    prev=cur;
+  }
+  return prev[b.length];
+}
+const byId={};
+PROBLEMS.forEach(function(p){
+  byId[p.id]=p;
+  p._tok=Array.from(new Set(tokens(p.q)));
+  p._kw=p.kw.map(compact).filter(function(k){return k.length>0});
+  p._total=p.rubric.reduce(function(a,r){return a+r[0]},0);
+});
+function scoreProblem(p,tokSet,comp){
+  let hits=0;
+  p._tok.forEach(function(t){
+    if(tokSet.has(t)){hits++;return}
+    if(/^[a-z]{6,}$/.test(t)){
+      for(const u of tokSet){
+        if(Math.abs(u.length-t.length)<=1&&/^[a-z]+$/.test(u)&&lev(t,u)<=1){hits++;break}
+      }
+    }
+  });
+  const cov=hits/Math.max(1,p._tok.length);
+  let kw=0;
+  p._kw.forEach(function(k){if(comp.indexOf(k)!==-1)kw++});
+  return {score:cov+Math.min(kw*0.2,0.6),hits:hits,kw:kw};
+}
+function bestFor(text){
+  const tokSet=new Set(tokens(text)),comp=compact(text);
+  let best=null;
+  PROBLEMS.forEach(function(p){
+    const r=scoreProblem(p,tokSet,comp);
+    if(r.score>=0.5&&(r.hits>=3||r.kw>=2)&&(!best||r.score>best.score))best={p:p,score:r.score};
+  });
+  return best;
+}
+function segment(text){
+  const t=text.replace(/\r/g,'').trim();
+  const parts=t.split(/\n\s*\n+|\n(?=\s*(?:\(?\d{1,2}[.)]|#\d{1,2})\s+\S)/).map(function(s){return s.trim()}).filter(Boolean);
+  const merged=[];
+  parts.forEach(function(s){
+    if(merged.length&&s.length<25)merged[merged.length-1]+='\n'+s;else merged.push(s);
+  });
+  return merged;
+}
+function findMatches(text){
+  if(!text||text.replace(/\s/g,'').length<6)return [];
+  const segs=segment(text),cands=[];
+  segs.forEach(function(s,i){cands.push(s);if(i<segs.length-1)cands.push(s+'\n'+segs[i+1])});
+  if(segs.length>1)cands.push(text);
+  const best=new Map();
+  cands.forEach(function(c,order){
+    const m=bestFor(c);
+    if(!m)return;
+    const prev=best.get(m.p.id);
+    if(!prev||m.score>prev.score)best.set(m.p.id,{p:m.p,score:m.score,text:c,order:prev?prev.order:order});
+  });
+  return Array.from(best.values()).sort(function(a,b){return a.order-b.order});
+}
+
+/* =====================================================================
+   HELPERS & STATE
+   ===================================================================== */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+const $=function(id){return document.getElementById(id)};
+let queue=[],results=[],uid=0,rid=0,cardSeq=0,generation=0,running=false,currentItem=null,worker=null;
+let current='scanner',manualPrint=false;
+const STORE_KEY='neonScholarSavedKeys';
+let saved=[];
+try{const v=JSON.parse(localStorage.getItem(STORE_KEY)||'[]');if(Array.isArray(v))saved=v.filter(function(id){return byId[id]})}catch(e){saved=[]}
+function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(saved))}catch(e){toast('Could not write to localStorage (private mode?).')}}
+function isSaved(id){return saved.indexOf(id)!==-1}
+let toastT=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},3200)}
+function setStatus(m){$('status').textContent=m}
+
+/* starfield */
+(function(){
+  const box=$('stars');let h='';
+  for(let i=0;i<130;i++){
+    const s=(Math.random()*2+1).toFixed(1);
+    h+='<i style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+(Math.random()*4).toFixed(2)+'s;animation-duration:'+(2+Math.random()*3).toFixed(2)+'s"></i>';
+  }
+  box.innerHTML=h;
+})();
+
+/* =====================================================================
+   SOLUTION CARD
+   ===================================================================== */
+function cardHTML(p,o){
+  o=o||{};
+  const cid='c'+(++cardSeq);
+  const sub=SUBJECTS[p.subject];
+  const isOCR=typeof o.text==='string';
+  const thumb=o.thumb?'<img src="'+esc(o.thumb)+'" alt="Uploaded worksheet image">':'<div class="thumb-ph" aria-hidden="true">'+esc(sub.icon)+'</div>';
+  const textBlock=isOCR
+    ?'<div class="lbl">Extracted Text</div><pre class="ocr">'+esc(o.text.trim()||'(no text)')+'</pre><div class="conf">Matched: '+esc(p.title)+(o.score!=null?' &middot; confidence '+Math.min(100,Math.round(o.score*100))+'%':' &middot; manual match')+'</div>'
+    :'<div class="lbl">Problem Text</div><pre class="ocr">'+esc(p.q)+'</pre>';
+  const notes=p.notes.length?'<h4 class="sec">'+NOTE_LABEL[p.type]+'</h4><ul class="notes">'+p.notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul>':'';
+  const sample=p.sample?'<h4 class="sec">Sample high-scoring response</h4><blockquote class="sample">'+esc(p.sample)+'</blockquote>':'';
+  const rub=p.rubric.map(function(r,i){
+    return '<li><label><input type="checkbox" class="rub" data-card="'+cid+'" data-pts="'+r[0]+'"><span><span class="pts">['+r[0]+' pt'+(r[0]>1?'s':'')+']</span> '+esc(r[1])+'</span></label></li>';
+  }).join('');
+  const sv=isSaved(p.id);
+  return '<article class="card solution" data-pid="'+p.id+'" id="'+cid+'">'+
+    '<div class="card-top"><div class="thumb">'+thumb+'</div><div class="card-head">'+
+      '<div class="tags"><span class="tag">'+esc(sub.name)+'</span><span class="tag alt">'+esc(p.topic)+'</span><span class="tag alt2">'+TYPE_LABEL[p.type]+'</span></div>'+
+      '<h3>'+esc(p.title)+'</h3>'+textBlock+
+    '</div></div>'+
+    '<h4 class="sec">Correct Answer</h4><div class="answer">'+esc(p.ans)+'</div>'+notes+sample+
+    '<details class="steps"><summary>Step-by-Step Solution</summary><ol>'+p.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol></details>'+
+    '<h4 class="sec">Grading Rubric ('+p._total+' pts)</h4><ul class="rubric">'+rub+'</ul><div class="score" id="'+cid+'-score" aria-live="polite">Score: 0 / '+p._total+'</div>'+
+    '<h4 class="sec">Common Mistakes</h4><ul class="mist">'+p.mistakes.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul>'+
+    '<div class="card-actions"><button type="button" class="btn mini cyan'+(sv?' on':'')+'" data-action="save" data-pid="'+p.id+'" aria-pressed="'+sv+'">'+(sv?'\u2605 Saved to Keys':'\u2606 Save to Keys')+'</button></div>'+
+  '</article>';
+}
+function manualHTML(item,text,rid_,note){
+  let opts='<option value="">Manual Match: choose a subject / problem\u2026</option>';
+  SUBJECT_ORDER.forEach(function(k){
+    opts+='<optgroup label="'+esc(SUBJECTS[k].name)+'">';
+    PROBLEMS.filter(function(p){return p.subject===k}).forEach(function(p){opts+='<option value="'+p.id+'">'+esc(p.title)+'</option>'});
+    opts+='</optgroup>';
+  });
+  return '<article class="card warn" data-rid="'+rid_+'">'+
+    '<div class="card-top"><div class="thumb">'+(item&&item.url?'<img src="'+esc(item.url)+'" alt="Uploaded worksheet image">':'')+'</div><div class="card-head">'+
+    '<div class="tags"><span class="tag" style="border-color:#ffb300;color:#ffb300">No match found</span></div>'+
+    '<h3>'+esc(note||'No problem in the database matched this image')+'</h3>'+
+    '<div class="lbl">Extracted Text</div><pre class="ocr">'+esc((text||'').trim()||'(no text detected)')+'</pre>'+
+    '<div class="lbl"><label for="m'+rid_+'">Manual Match</label></div>'+
+    '<select id="m'+rid_+'" class="manual-select" data-rid="'+rid_+'">'+opts+'</select>'+
+    '</div></div></article>';
+}
+function htmlToEl(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+
+/* =====================================================================
+   QUEUE + OCR
+   ===================================================================== */
+function renderQueue(){
+  const q=$('queue');
+  $('queueCount').textContent=queue.length?'('+queue.length+')':'';
+  if(!queue.length){q.innerHTML='<div class="empty">No images yet. Use \u201CUpload Multiple Images\u201D to begin.</div>';return}
+  q.innerHTML=queue.map(function(i){
+    return '<div class="q-item" id="q-'+i.id+'"><img src="'+esc(i.url)+'" alt="Thumbnail of '+esc(i.file.name)+'"><div class="q-name" title="'+esc(i.file.name)+'">'+esc(i.file.name)+'</div><div class="q-stat" data-s></div><div class="bar"><b data-b></b></div></div>';
+  }).join('');
+  queue.forEach(updateQueueItem);
+}
+function updateQueueItem(i){
+  const el=$('q-'+i.id);if(!el)return;
+  const s=el.querySelector('[data-s]'),b=el.querySelector('[data-b]');
+  const map={queued:'Queued',processing:'OCR '+Math.round(i.progress*100)+'%',done:'Done \u2713',error:'OCR failed'};
+  s.textContent=map[i.status];s.className='q-stat '+(i.status==='done'?'done':i.status==='error'?'err':'');
+  b.style.width=(i.status==='done'||i.status==='error'?100:Math.round(i.progress*100))+'%';
+}
+function updateResultCount(){
+  const n=results.length;
+  $('resultCount').textContent=n?'('+n+')':'';
+  const e=$('resultsEmpty');if(e)e.style.display=n?'none':'';
+}
+async function ensureWorker(){
+  if(worker)return worker;
+  if(typeof Tesseract==='undefined')throw new Error('Tesseract.js did not load');
+  worker=await Tesseract.createWorker('eng',1,{logger:function(m){
+    if(currentItem&&m.status==='recognizing text'){currentItem.progress=m.progress;updateQueueItem(currentItem)}
+  }});
+  return worker;
+}
+async function runOCR(item){
+  try{
+    const w=await ensureWorker();
+    const r=await w.recognize(item.file);
+    return r.data.text||'';
+  }catch(e){
+    if(typeof Tesseract!=='undefined'&&Tesseract.recognize){
+      const r=await Tesseract.recognize(item.file,'eng',{logger:function(m){if(m.status==='recognizing text'){item.progress=m.progress;updateQueueItem(item)}}});
+      return r.data.text||'';
+    }
+    throw e;
+  }
+}
+function addResult(item,p,text,score){
+  const r={rid:++rid,itemId:item.id,thumb:item.url,text:text,problemId:p?p.id:null,score:score};
+  results.push(r);
+  const box=$('results');
+  const el=p?htmlToEl(cardHTML(p,{thumb:item.url,text:text,score:score})):htmlToEl(manualHTML(item,text,r.rid,item.error?'OCR could not run: '+item.error:null));
+  el.setAttribute('data-rid',r.rid);
+  box.appendChild(el);
+  updateResultCount();
+}
+async function processQueue(){
+  if(running)return;
+  running=true;const gen=generation;
+  try{
+    for(;;){
+      if(gen!==generation)break;
+      const item=queue.find(function(i){return i.status==='queued'});
+      if(!item)break;
+      item.status='processing';currentItem=item;updateQueueItem(item);
+      const total=queue.length,idx=queue.indexOf(item)+1;
+      setStatus('Running OCR on image '+idx+' of '+total+'\u2026 (first run downloads the language data)');
+      let text='';
+      try{text=await runOCR(item)}catch(e){item.error=(e&&e.message)?e.message:'unknown error'}
+      if(gen!==generation)break;
+      item.status=item.error?'error':'done';item.progress=1;item.text=text;updateQueueItem(item);
+      if(item.error){addResult(item,null,'',null)}
+      else{
+        const ms=findMatches(text);
+        if(!ms.length)addResult(item,null,text,null);
+        else ms.forEach(function(m){addResult(item,m.p,m.text,m.score)});
+      }
+    }
+  }finally{
+    running=false;currentItem=null;
+    if(gen===generation){
+      const done=queue.filter(function(i){return i.status==='done'||i.status==='error'}).length;
+      if(queue.length)setStatus('Finished. '+done+' image'+(done===1?'':'s')+' processed, '+results.length+' result card'+(results.length===1?'':'s')+'.');
+    }else if(queue.some(function(i){return i.status==='queued'}))processQueue();
+  }
+}
+function handleFiles(list){
+  const files=Array.prototype.slice.call(list).filter(function(f){return /^image\/(png|jpe?g)$/i.test(f.type)||/\.(png|jpe?g)$/i.test(f.name)});
+  if(!files.length){toast('No PNG or JPG images were selected.');return}
+  files.forEach(function(f){queue.push({id:++uid,file:f,url:URL.createObjectURL(f),status:'queued',progress:0,text:'',error:null})});
+  renderQueue();showView('scanner');processQueue();
+}
+function clearQueue(){
+  generation++;
+  queue.forEach(function(i){try{URL.revokeObjectURL(i.url)}catch(e){}});
+  queue=[];results=[];
+  $('fileInput').value='';
+  $('results').innerHTML='<div class="empty" id="resultsEmpty">Solution cards will appear here as each image finishes OCR.</div>';
+  renderQueue();updateResultCount();setStatus('Queue cleared.');
+}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+const TABS=[{id:'scanner',label:'Scanner'}].concat(SUBJECT_ORDER.map(function(k){return {id:k,label:SUBJECTS[k].name}})).concat([{id:'saved',label:'Saved Keys'}]);
+function renderTabs(){
+  $('tabs').innerHTML=TABS.map(function(t){
+    const sel=t.id===current;
+    return '<button type="button" class="tab" role="tab" id="tab-'+t.id+'" data-tab="'+t.id+'" aria-selected="'+sel+'" tabindex="'+(sel?0:-1)+'">'+esc(t.label)+(t.id==='saved'?'<span class="cnt">'+saved.length+'</span>':'')+'</button>';
+  }).join('');
+}
+function subjectViewHTML(k){
+  const s=SUBJECTS[k];
+  const list=PROBLEMS.filter(function(p){return p.subject===k});
+  return '<div class="panel pink"><div class="sub-head"><div class="sub-icon" aria-hidden="true">'+esc(s.icon)+'</div><div><h2 class="h-sec" style="margin:0">'+esc(s.name)+' Module</h2><div class="dim">'+esc(s.desc)+'</div></div></div>'+
+    '<div class="chips">'+s.topics.map(function(t){return '<span class="tag alt">'+esc(t)+'</span>'}).join('')+'</div>'+
+    '<h3 class="sec">Grading Criteria</h3><ul class="crit">'+s.criteria.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>'+
+    '<div class="panel"><h2 class="h-sec">Problem Bank ('+list.length+')</h2>'+
+    list.map(function(p,i){
+      const sv=isSaved(p.id);
+      return '<div class="prob" data-pid="'+p.id+'"><div class="prob-top"><span class="prob-num">#'+(i+1)+' &middot; '+esc(p.topic)+' &middot; '+TYPE_LABEL[p.type]+'</span>'+
+      '<span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn mini" data-action="toggle-key" data-pid="'+p.id+'" aria-expanded="false">Show Key</button>'+
+      '<button type="button" class="btn mini cyan'+(sv?' on':'')+'" data-action="save" data-pid="'+p.id+'" aria-pressed="'+sv+'">'+(sv?'\u2605 Saved':'\u2606 Save')+'</button></span></div>'+
+      '<h3 style="font-size:.95rem;margin:8px 0 0">'+esc(p.title)+'</h3><div class="pq">'+esc(p.q)+'</div><div class="key-slot"></div></div>';
+    }).join('')+'</div>';
+}
+function savedViewHTML(){
+  const list=saved.map(function(id){return byId[id]}).filter(Boolean);
+  return '<div class="panel pink"><h2 class="h-sec" style="margin-bottom:6px">Saved Keys ('+list.length+')</h2><div class="dim">Bookmarked problems for your next quiz or test. Stored in this browser (localStorage).</div>'+
+    '<div class="card-actions"><button type="button" class="btn mini cyan" data-action="print-saved"'+(list.length?'':' disabled')+'>\u2399 Print Saved Keys</button><button type="button" class="btn mini" data-action="clear-saved"'+(list.length?'':' disabled')+'>Clear All Saved</button></div></div>'+
+    (list.length?list.map(function(p){return cardHTML(p)}).join(''):'<div class="panel"><div class="empty">Nothing saved yet. Open a subject tab or a solution card and press \u201CSave to Keys.\u201D</div></div>');
+}
+function showView(id,focus){
+  current=id;
+  $('view-scanner').hidden=id!=='scanner';
+  const sv=$('view-subject'),sd=$('view-saved');
+  sv.hidden=!SUBJECTS[id];sd.hidden=id!=='saved';
+  if(SUBJECTS[id])sv.innerHTML=subjectViewHTML(id);
+  if(id==='saved')sd.innerHTML=savedViewHTML();
+  renderTabs();
+  $('main').setAttribute('aria-labelledby','tab-'+id);
+  if(focus){const t=$('tab-'+id);if(t)t.focus()}
+}
+function refreshSaveButtons(){
+  document.querySelectorAll('[data-action="save"]').forEach(function(b){
+    const on=isSaved(b.getAttribute('data-pid')),inCard=!!b.closest('.card');
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+    b.textContent=on?(inCard?'\u2605 Saved to Keys':'\u2605 Saved'):(inCard?'\u2606 Save to Keys':'\u2606 Save');
+  });
+  const c=document.querySelector('#tab-saved .cnt');if(c)c.textContent=saved.length;
+}
+
+/* =====================================================================
+   PRINT VIEW
+   ===================================================================== */
+function printItemHTML(p,n,src){
+  return '<div class="pitem"><h2>'+n+'. '+esc(SUBJECTS[p.subject].name)+' \u2014 '+esc(p.title)+'</h2>'+
+    '<div class="pq">'+esc(p.q)+'</div><div class="pans">Answer: '+esc(p.ans)+'</div>'+
+    (src?'<div style="color:#555;font-size:10pt">Source: '+esc(src)+'</div>':'')+
+    '<div class="ph">Solution steps</div><ol>'+p.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>'+
+    (p.sample?'<div class="ph">Sample high-scoring response</div><div>'+esc(p.sample)+'</div>':'')+
+    '<div class="ph">Grading rubric ('+p._total+' pts)</div><ul style="list-style:none;padding-left:0">'+p.rubric.map(function(r){return '<li>\u2610 ['+r[0]+'] '+esc(r[1])+'</li>'}).join('')+'</ul>'+
+    '<div class="ph">Common mistakes</div><ul>'+p.mistakes.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul></div>';
+}
+function buildPrint(items,title){
+  const d=new Date().toLocaleDateString();
+  $('printArea').innerHTML='<div class="pbar"><button type="button" class="pbtn" id="doPrint">Print</button><button type="button" class="pbtn" id="exitPrint">Back to Hub</button></div>'+
+    '<h1>Neon Scholar: '+esc(title)+'</h1><div class="pmeta">10th Grade Instructor Answer Key &middot; '+esc(d)+' &middot; '+items.length+' problem'+(items.length===1?'':'s')+'</div>'+
+    items.map(function(it,i){return printItemHTML(it.p,i+1,it.src)}).join('');
+  $('doPrint').addEventListener('click',function(){window.print()});
+  $('exitPrint').addEventListener('click',exitPrintView);
+}
+function openPrintView(items,title){
+  buildPrint(items,title);manualPrint=true;
+  document.body.classList.add('print-view');window.scrollTo(0,0);
+}
+function exitPrintView(){manualPrint=false;document.body.classList.remove('print-view')}
+function printItemsFromResults(){
+  return results.filter(function(r){return r.problemId}).map(function(r){
+    const it=queue.find(function(q){return q.id===r.itemId});
+    return {p:byId[r.problemId],src:it?it.file.name:''};
+  });
+}
+function doPrintButton(){
+  const items=printItemsFromResults();
+  if(items.length){openPrintView(items,'Processed Worksheet Key');return}
+  const sv=saved.map(function(id){return {p:byId[id],src:''}});
+  if(sv.length){openPrintView(sv,'Saved Keys');toast('No processed problems yet, so your Saved Keys are shown.');return}
+  toast('Nothing to print yet. Process some images or save keys first.');
+}
+window.addEventListener('beforeprint',function(){
+  if(document.body.classList.contains('print-view'))return;
+  let items=printItemsFromResults();let title='Processed Worksheet Key';
+  if(!items.length){items=saved.map(function(id){return {p:byId[id],src:''}});title='Saved Keys'}
+  if(!items.length)return;
+  buildPrint(items,title);document.body.classList.add('print-view');manualPrint=false;
+});
+window.addEventListener('afterprint',function(){if(!manualPrint)document.body.classList.remove('print-view')});
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+$('uploadBtn').addEventListener('click',function(){$('fileInput').click()});
+$('fileInput').addEventListener('change',function(e){if(e.target.files&&e.target.files.length)handleFiles(e.target.files);e.target.value=''});
+$('clearBtn').addEventListener('click',clearQueue);
+$('printBtn').addEventListener('click',doPrintButton);
+const dz=$('dropzone');
+dz.addEventListener('click',function(){$('fileInput').click()});
+dz.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fileInput').click()}});
+['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('drag')})});
+['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('drag')})});
+dz.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files.length)handleFiles(e.dataTransfer.files)});
+
+$('tabs').addEventListener('click',function(e){const b=e.target.closest('[data-tab]');if(b)showView(b.getAttribute('data-tab'))});
+$('tabs').addEventListener('keydown',function(e){
+  const ids=TABS.map(function(t){return t.id}),i=ids.indexOf(current);
+  let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%ids.length;
+  else if(e.key==='ArrowLeft')n=(i-1+ids.length)%ids.length;
+  else if(e.key==='Home')n=0;else if(e.key==='End')n=ids.length-1;
+  if(n>=0){e.preventDefault();showView(ids[n],true)}
+});
+
+document.addEventListener('click',function(e){
+  const b=e.target.closest('[data-action]');if(!b)return;
+  const a=b.getAttribute('data-action'),pid=b.getAttribute('data-pid');
+  if(a==='save'){
+    const i=saved.indexOf(pid);
+    if(i===-1){saved.push(pid);toast('Saved to Keys.')}else{saved.splice(i,1);toast('Removed from Saved Keys.')}
+    persist();
+    if(current==='saved'){showView('saved')}else refreshSaveButtons();
+  }else if(a==='toggle-key'){
+    const slot=b.closest('.prob').querySelector('.key-slot');
+    if(slot.innerHTML){slot.innerHTML='';b.textContent='Show Key';b.setAttribute('aria-expanded','false')}
+    else{slot.innerHTML=cardHTML(byId[pid]);b.textContent='Hide Key';b.setAttribute('aria-expanded','true')}
+  }else if(a==='print-saved'){
+    openPrintView(saved.map(function(id){return {p:byId[id],src:''}}),'Saved Keys');
+  }else if(a==='clear-saved'){
+    saved=[];persist();showView('saved');toast('Saved Keys cleared.');
+  }
+});
+document.addEventListener('change',function(e){
+  const t=e.target;
+  if(t.classList&&t.classList.contains('rub')){
+    const cid=t.getAttribute('data-card');
+    const boxes=document.querySelectorAll('input.rub[data-card="'+cid+'"]');
+    let got=0,tot=0;
+    boxes.forEach(function(x){const v=+x.getAttribute('data-pts');tot+=v;if(x.checked)got+=v});
+    const s=$(cid+'-score');if(s)s.textContent='Score: '+got+' / '+tot;
+  }else if(t.classList&&t.classList.contains('manual-select')){
+    const p=byId[t.value];if(!p)return;
+    const r=results.find(function(x){return x.rid===+t.getAttribute('data-rid')});if(!r)return;
+    r.problemId=p.id;r.score=null;
+    const old=t.closest('[data-rid]');
+    const el=htmlToEl(cardHTML(p,{thumb:r.thumb,text:r.text,score:null}));
+    el.setAttribute('data-rid',r.rid);
+    old.replaceWith(el);
+    toast('Matched manually: '+p.title);
+  }
+});
+
+/* init */
+renderTabs();renderQueue();updateResultCount();
+window.NeonScholar={PROBLEMS:PROBLEMS,findMatches:findMatches,byId:byId};
+})();
+</script>
+</body>
+</html>
+
+</body></html>
